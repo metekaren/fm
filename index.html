@@ -1,14 +1,13 @@
 <!DOCTYPE html>
 <html lang="tr" class="dark">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>metekaren football simulator</title>
-	<link rel="icon" type="image/jpeg" href="./favicon.jpeg" />
-
-	<meta name="google-site-verification" content="FXnN8uuOu5eNoMIZ_3xVvTNnFtmWGfvrP3XSXPoPrzE" />
-<meta name="description" content="Metekaren Football Simulator: 2026/27 güncel kadroları ve efsane futbolcularla draft yap, yapay zeka destekli maç simülatöründe oyna." />
-<style id="offline-tailwind">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>metekaren football simulator</title>
+  <link rel="icon" type="image/jpeg" href="./favicon.jpeg" />
+  <meta name="google-site-verification" content="FXnN8uuOu5eNoMIZ_3xVvTNnFtmWGfvrP3XSXPoPrzE" />
+  <meta name="description" content="Metekaren Football Simulator: 2026/27 güncel kadroları ve efsane futbolcularla draft yap, yapay zeka destekli maç simülatöründe oyna." />
+  <style id="offline-tailwind">
 *,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#334155;}
 html{line-height:1.5;-webkit-text-size-adjust:100%;tab-size:4;}
 body{margin:0;line-height:inherit;}
@@ -6100,12 +6099,26 @@ three/build/three.module.js:
     function getEligibleClubWheelClubs() {
       const drafted = getDraftedPlayerIds();
       const big4 = new Set(['Galatasaray', 'Fenerbahçe', 'Beşiktaş', 'Trabzonspor']);
+      const euroGiants = new Set([
+        // Premier League
+        'Arsenal', 'Manchester City', 'Liverpool', 'Chelsea', 'Tottenham', 'Manchester United', 'Newcastle United', 'Aston Villa',
+        // La Liga
+        'Real Madrid', 'Barcelona', 'Atlético Madrid', 'Athletic Club',
+        // Serie A
+        'Inter', 'AC Milan', 'Juventus', 'Napoli', 'Atalanta', 'AS Roma',
+        // Bundesliga
+        'Bayern Münih', 'Borussia Dortmund', 'Bayer Leverkusen', 'RB Leipzig',
+        // Ligue 1
+        'PSG', 'AS Monaco',
+        // Top 5 Dışı Şampiyonlar Ligi Devleri
+        'Galatasaray', 'Benfica', 'Sporting CP', 'PSV Eindhoven'
+      ]);
       const clubCounts = {};
       for (const p of PLAYERS_2627) {
         if (drafted.has(p.id)) continue;
         const c = p.clubs[0];
         if (state.clubWheelScope === 'BIG4' && !big4.has(c)) continue;
-        if (state.clubWheelScope === 'EURO' && (big4.has(c) || c === 'Al-Hilal' || c === 'Al-Nassr' || c === 'Inter Miami')) continue;
+        if (state.clubWheelScope === 'EURO' && !euroGiants.has(c)) continue;
         clubCounts[c] = (clubCounts[c] || 0) + 1;
       }
       // Prioritize clubs with >= 4 available players so every spin feels exciting (fallback to >= 1)
